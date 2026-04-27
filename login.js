@@ -17,9 +17,15 @@ if (!fs.existsSync(reportsDir)) {
 // Define multiple login credentials
 const credentials = [
   { email: 'andrew@abrabenefits.com', password: 'password' },
-  { email: 'admin@lowcountryhr.com', password: 'password' },
-  { email: 'jessica@abrabenefits.com', password: 'password' },
+{ email: 'admin@lowcountryhr.com', password: 'password' },
+ { email: 'jessica@abrabenefits.com', password: 'password' },
 ];
+
+// Group form data for add group functionality
+const groupData = {
+  name: 'Test Group ' + new Date().toISOString().slice(0, 10),
+  description: 'Automated test group created by Playwright'
+};
 
 async function loginToWebApp(email, password, index, maxRetries = 2) {
   const browser = await chromium.launch({ headless: false });
